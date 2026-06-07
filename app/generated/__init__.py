@@ -1,0 +1,1 @@
+"""Generated CRUD package."""

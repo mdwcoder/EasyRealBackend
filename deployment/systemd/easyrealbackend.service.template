@@ -1,0 +1,15 @@
+[Unit]
+Description={{SERVICE_NAME}} FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User={{SERVICE_USER}}
+WorkingDirectory={{PROJECT_DIR}}
+EnvironmentFile={{PROJECT_DIR}}/.env
+ExecStart={{PROJECT_DIR}}/.venv/bin/uvicorn app.main:app --host ${API_HOST} --port ${API_PORT}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,39 @@
+{
+  "entities": [
+    {
+      "name": "products",
+      "display_name": "Products",
+      "permissions": {
+        "create": ["admin", "manager"],
+        "read": ["admin", "manager", "editor", "user", "readonly"],
+        "update": ["admin", "manager", "editor"],
+        "delete": ["admin"]
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "str",
+          "required": true,
+          "max_length": 120
+        },
+        {
+          "name": "price",
+          "type": "float",
+          "required": true
+        },
+        {
+          "name": "stock",
+          "type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "name": "description",
+          "type": "str",
+          "required": false,
+          "max_length": 500
+        }
+      ]
+    }
+  ]
+}
